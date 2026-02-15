@@ -233,7 +233,11 @@ const template18 = _$createComponent(Comp, {
   }
 });
 const template19 = (() => {
-  var _el$19 = _$createElement("div");
+  var _el$19 = _$createElement("div", {
+    get innerHTML() {
+      return state.dynamic ? _$createComponent(Comp, {}) : _$createComponent(Comp, {});
+    }
+  });
   _$effect(_$p =>
     _$setProp(
       _el$19,
@@ -266,7 +270,11 @@ const template22 = _$createComponent(Comp, {
   }
 });
 const template23 = (() => {
-  var _el$21 = _$createElement("div");
+  var _el$21 = _$createElement("div", {
+    get innerHTML() {
+      return state?.dynamic ? "a" : "b";
+    }
+  });
   _$effect(_$p => _$setProp(_el$21, "innerHTML", state?.dynamic ? "a" : "b", _$p));
   return _el$21;
 })();
@@ -286,7 +294,11 @@ const template26 = _$createComponent(Comp, {
   }
 });
 const template27 = (() => {
-  var _el$23 = _$createElement("div");
+  var _el$23 = _$createElement("div", {
+    get innerHTML() {
+      return state.dynamic ?? _$createComponent(Comp, {});
+    }
+  });
   _$effect(_$p =>
     _$setProp(_el$23, "innerHTML", state.dynamic ?? _$createComponent(Comp, {}), _$p)
   );

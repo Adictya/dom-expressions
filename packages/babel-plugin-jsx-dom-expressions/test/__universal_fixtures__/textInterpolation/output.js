@@ -170,7 +170,10 @@ const trailingSpaceComponent = _$createComponent(Div, {
 });
 const trailingSpaceFragment = [expr, " "];
 const escapeAttribute = (() => {
-  var _el$45 = _$createElement("div");
+  var _el$45 = _$createElement("div", {
+    normal: "Search&hellip;",
+    title: "Search&hellip;"
+  });
   _$setProp(_el$45, "normal", "Search&hellip;");
   _$setProp(_el$45, "title", "Search&hellip;");
   return _el$45;

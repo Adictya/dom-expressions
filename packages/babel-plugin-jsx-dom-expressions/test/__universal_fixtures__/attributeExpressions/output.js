@@ -2,19 +2,26 @@ import { effect as _$effect } from "r-custom";
 import { createTextNode as _$createTextNode } from "r-custom";
 import { insertNode as _$insertNode } from "r-custom";
 import { use as _$use } from "r-custom";
+import { createElement as _$createElement } from "r-custom";
 import { setProp as _$setProp } from "r-custom";
 import { spread as _$spread } from "r-custom";
 import { mergeProps as _$mergeProps } from "r-custom";
-import { createElement as _$createElement } from "r-custom";
 import { binding } from "somewhere";
 function refFn() {}
 const refConst = null;
 const selected = true;
 let link;
 const template = (() => {
-  var _el$ = _$createElement("div"),
-    _el$2 = _$createElement("h1"),
-    _el$3 = _$createElement("a");
+  var _el$ = _$createElement("div", {
+      id: "main"
+    }),
+    _el$2 = _$createElement("h1", {
+      ["class"]: "base"
+    }),
+    _el$3 = _$createElement("a", {
+      href: "/",
+      readonly: value
+    });
   _$insertNode(_el$, _el$2);
   _$setProp(_el$, "id", "main");
   _$spread(
@@ -60,9 +67,17 @@ const template = (() => {
 })();
 const template2 = (() => {
   var _el$5 = _$createElement("div"),
-    _el$6 = _$createElement("div"),
-    _el$7 = _$createElement("div"),
-    _el$8 = _$createElement("div");
+    _el$6 = _$createElement("div", {
+      textContent: rowId
+    }),
+    _el$7 = _$createElement("div", {
+      get textContent() {
+        return row.label;
+      }
+    }),
+    _el$8 = _$createElement("div", {
+      innerHTML: "<div/>"
+    });
   _$insertNode(_el$5, _el$6);
   _$insertNode(_el$5, _el$7);
   _$insertNode(_el$5, _el$8);
@@ -77,7 +92,16 @@ const template2 = (() => {
   return _el$5;
 })();
 const template3 = (() => {
-  var _el$9 = _$createElement("div");
+  var _el$9 = _$createElement("div", {
+    id: state.id,
+    style: {
+      "background-color": state.color
+    },
+    get name() {
+      return state.name;
+    },
+    textContent: state.content
+  });
   _$setProp(_el$9, "id", state.id);
   _$setProp(_el$9, "style", {
     "background-color": state.color
@@ -87,7 +111,15 @@ const template3 = (() => {
   return _el$9;
 })();
 const template4 = (() => {
-  var _el$10 = _$createElement("div");
+  var _el$10 = _$createElement("div", {
+    ["class"]: "hi",
+    get className() {
+      return state.class;
+    },
+    classList: {
+      "ccc:ddd": true
+    }
+  });
   _$setProp(_el$10, "class", "hi");
   _$setProp(_el$10, "classList", {
     "ccc:ddd": true
@@ -96,19 +128,41 @@ const template4 = (() => {
   return _el$10;
 })();
 const template5 = (() => {
-  var _el$11 = _$createElement("div");
+  var _el$11 = _$createElement("div", {
+    ["class"]: "a",
+    className: "b"
+  });
   _$setProp(_el$11, "class", "a");
   _$setProp(_el$11, "className", "b");
   return _el$11;
 })();
 const template6 = (() => {
-  var _el$12 = _$createElement("div");
+  var _el$12 = _$createElement("div", {
+    get style() {
+      return someStyle();
+    },
+    textContent: "Hi"
+  });
   _$setProp(_el$12, "textContent", "Hi");
   _$effect(_$p => _$setProp(_el$12, "style", someStyle(), _$p));
   return _el$12;
 })();
 const template7 = (() => {
-  var _el$13 = _$createElement("div");
+  var _el$13 = _$createElement("div", {
+    get style() {
+      return {
+        "background-color": color(),
+        "margin-right": "40px",
+        ...props.style
+      };
+    },
+    get ["style:padding-top"]() {
+      return props.top;
+    },
+    get ["class:my-class"]() {
+      return props.active;
+    }
+  });
   _$effect(
     _p$ => {
       var _v$ = {
@@ -157,30 +211,48 @@ const template11 = (() => {
   return _el$17;
 })();
 const template12 = (() => {
-  var _el$18 = _$createElement("div");
+  var _el$18 = _$createElement("div", {
+    ["prop:htmlFor"]: thing
+  });
   _$setProp(_el$18, "prop:htmlFor", thing);
   return _el$18;
 })();
 const template13 = (() => {
-  var _el$19 = _$createElement("input");
+  var _el$19 = _$createElement("input", {
+    type: "checkbox",
+    checked: true
+  });
   _$setProp(_el$19, "type", "checkbox");
   _$setProp(_el$19, "checked", true);
   return _el$19;
 })();
 const template14 = (() => {
-  var _el$20 = _$createElement("input");
+  var _el$20 = _$createElement("input", {
+    type: "checkbox",
+    get checked() {
+      return state.visible;
+    }
+  });
   _$setProp(_el$20, "type", "checkbox");
   _$effect(_$p => _$setProp(_el$20, "checked", state.visible, _$p));
   return _el$20;
 })();
 const template15 = (() => {
-  var _el$21 = _$createElement("div");
+  var _el$21 = _$createElement("div", {
+    ["class"]: "`a"
+  });
   _$insertNode(_el$21, _$createTextNode(`\`$\``));
   _$setProp(_el$21, "class", "`a");
   return _el$21;
 })();
 const template16 = (() => {
-  var _el$23 = _$createElement("button");
+  var _el$23 = _$createElement("button", {
+    ["class"]: "static",
+    classList: {
+      hi: "k"
+    },
+    type: "button"
+  });
   _$insertNode(_el$23, _$createTextNode(`Write`));
   _$setProp(_el$23, "class", "static");
   _$setProp(_el$23, "classList", {
@@ -190,7 +262,14 @@ const template16 = (() => {
   return _el$23;
 })();
 const template17 = (() => {
-  var _el$25 = _$createElement("button");
+  var _el$25 = _$createElement("button", {
+    classList: {
+      a: true,
+      b: true,
+      c: true
+    },
+    onClick: increment
+  });
   _$insertNode(_el$25, _$createTextNode(`Hi`));
   _$setProp(_el$25, "classList", {
     a: true,
@@ -214,7 +293,14 @@ const template18 = (() => {
   return _el$27;
 })();
 const template19 = (() => {
-  var _el$28 = _$createElement("div");
+  var _el$28 = _$createElement("div", {
+    get style() {
+      return {
+        a: "static",
+        ...rest
+      };
+    }
+  });
   _$effect(_$p =>
     _$setProp(
       _el$28,

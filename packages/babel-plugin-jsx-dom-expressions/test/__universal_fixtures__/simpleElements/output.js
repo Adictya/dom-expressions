@@ -1,13 +1,20 @@
 import { createTextNode as _$createTextNode } from "r-custom";
 import { insertNode as _$insertNode } from "r-custom";
-import { setProp as _$setProp } from "r-custom";
 import { createElement as _$createElement } from "r-custom";
+import { setProp as _$setProp } from "r-custom";
 const template = (() => {
-  var _el$ = _$createElement("div"),
+  var _el$ = _$createElement("div", {
+      id: "main"
+    }),
     _el$2 = _$createElement("style"),
     _el$4 = _$createElement("h1"),
-    _el$6 = _$createElement("label"),
-    _el$8 = _$createElement("input");
+    _el$6 = _$createElement("label", {
+      ["for"]: "entry"
+    }),
+    _el$8 = _$createElement("input", {
+      id: "entry",
+      type: "text"
+    });
   _$insertNode(_el$, _el$2);
   _$insertNode(_el$, _el$4);
   _$insertNode(_el$, _el$6);

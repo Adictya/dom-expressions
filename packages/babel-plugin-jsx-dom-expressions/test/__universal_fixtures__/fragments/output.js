@@ -33,14 +33,22 @@ const multiExpression = [
 ];
 const multiDynamic = [
   (() => {
-    var _el$9 = _$createElement("div");
+    var _el$9 = _$createElement("div", {
+      get id() {
+        return state.first;
+      }
+    });
     _$insertNode(_el$9, _$createTextNode(`First`));
     _$effect(_$p => _$setProp(_el$9, "id", state.first, _$p));
     return _el$9;
   })(),
   _$memo(() => state.inserted),
   (() => {
-    var _el$11 = _$createElement("div");
+    var _el$11 = _$createElement("div", {
+      get id() {
+        return state.last;
+      }
+    });
     _$insertNode(_el$11, _$createTextNode(`Last`));
     _$effect(_$p => _$setProp(_el$11, "id", state.last, _$p));
     return _el$11;

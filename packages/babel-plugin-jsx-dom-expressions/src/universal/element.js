@@ -22,9 +22,17 @@ export function transformElement(path, info) {
       exprs: [],
       dynamics: [],
       postExprs: [],
+      initialProps: [],
       tagName,
       renderer: "universal"
     };
+
+  transformAttributes(path, results);
+
+  const createElementArgs = [t.stringLiteral(tagName)];
+  if (results.initialProps.length) {
+    createElementArgs.push(t.objectExpression(results.initialProps));
+  }
 
   results.declarations.push(
     t.variableDeclarator(
@@ -35,12 +43,11 @@ export function transformElement(path, info) {
           "createElement",
           getRendererConfig(path, "universal").moduleName
         ),
-        [t.stringLiteral(tagName)]
+        createElementArgs
       )
     )
   );
 
-  transformAttributes(path, results);
   transformChildren(path, results);
 
   return results;
@@ -190,13 +197,28 @@ function transformAttributes(path, results) {
             checkMember: true
           })
         ) {
+          results.initialProps.push(
+            t.objectMethod(
+              "get",
+              toObjectKey(key),
+              [],
+              t.blockStatement([t.returnStatement(value.expression)]),
+              !t.isValidIdentifier(key)
+            )
+          );
           results.dynamics.push({ elem, key, value: value.expression });
         } else {
+          results.initialProps.push(
+            t.objectProperty(toObjectKey(key), value.expression, !t.isValidIdentifier(key))
+          );
           results.exprs.push(
             t.expressionStatement(setAttr(attribute, elem, key, value.expression))
           );
         }
       } else {
+        results.initialProps.push(
+          t.objectProperty(toObjectKey(key), value || t.booleanLiteral(true), !t.isValidIdentifier(key))
+        );
         results.exprs.push(t.expressionStatement(setAttr(attribute, elem, key, value)));
       }
     });
@@ -204,6 +226,10 @@ function transformAttributes(path, results) {
   if (!hasChildren && children) {
     path.node.children.push(children);
   }
+}
+
+function toObjectKey(key) {
+  return t.isValidIdentifier(key) ? t.identifier(key) : t.stringLiteral(key);
 }
 
 export function setAttr(path, elem, name, value, { prevId } = {}) {
